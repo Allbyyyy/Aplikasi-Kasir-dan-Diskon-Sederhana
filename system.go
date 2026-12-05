@@ -9,7 +9,7 @@ type Item struct {
 	Jumlah int
 }
 
-// 1. Fungsi manual mengubah huruf kapital menjadi huruf kecil (pengganti strings.ToLower)
+// Mengubah Huruf Kapital menjadi Huruf Kecil
 func keHurufKecil(teks string) string {
 	hasil := ""
 	for i := 0; i < len(teks); i++ {
@@ -23,7 +23,7 @@ func keHurufKecil(teks string) string {
 	return hasil
 }
 
-// 2. Fungsi manual mengubah huruf kecil menjadi huruf kapital (pengganti strings.ToUpper)
+// Mengubah Huruf Kecil menjadi Kapital
 func keHurufBesar(teks string) string {
 	hasil := ""
 	for i := 0; i < len(teks); i++ {
@@ -37,7 +37,7 @@ func keHurufBesar(teks string) string {
 	return hasil
 }
 
-// 3. Fungsi manual konversi string ke float64 & validasi angka (pengganti strconv.ParseFloat)
+// Konversi String ke Float64 atau Bool
 func stringKeFloat(teks string) (float64, bool) {
 	if len(teks) == 0 {
 		return 0, false
@@ -74,7 +74,7 @@ func stringKeFloat(teks string) (float64, bool) {
 	return hasil, adaDigit
 }
 
-// 4. Fungsi manual konversi string ke int & validasi bilangan bulat (pengganti strconv.Atoi)
+// Konversi String ke Interger juga
 func stringKeInt(teks string) (int, bool) {
 	if len(teks) == 0 {
 		return 0, false
@@ -87,14 +87,14 @@ func stringKeInt(teks string) (int, bool) {
 			digit := int(c - '0')
 			hasil = hasil*10 + digit
 		} else {
-			// Menolak titik desimal, huruf, maupun tanda negatif '-'
+			// Menolak titik desimal, huruf, maupun tanda negatif
 			return 0, false
 		}
 	}
 	return hasil, true
 }
 
-// 5. Fungsi manual format mata uang Rupiah dengan titik (pengganti strings.Join)
+// Format Rupiah
 func formatRupiah(angka float64) string {
 	nilaiBulat := int(angka)
 	if nilaiBulat == 0 {
@@ -165,7 +165,7 @@ func inputIntPositif(prompt string) int {
 	}
 }
 
-// Validasi konfirmasi y atau n menggunakan percabangan switch
+// Validasi konfirmasi y atau n untuk perulangan
 func inputKonfirmasi(prompt string) bool {
 	var teks string
 	for {
@@ -185,7 +185,7 @@ func inputKonfirmasi(prompt string) bool {
 	}
 }
 
-// Penentuan persentase diskon bertingkat
+// Penentuan persentase diskon
 func hitungPersenDiskon(subtotal float64) float64 {
 	if subtotal >= 250000 {
 		return 0.20 // Diskon 20%
@@ -278,7 +278,7 @@ func main() {
 		fmt.Println("Diskon Belanja   : 0% (Belanja minimal Rp 100.000 untuk diskon 10%)")
 	}
 
-	// Kode voucher promo menggunakan percabangan switch
+	// Kode voucher promo 
 	var diskonVoucher float64 = 0
 	var kodeDipakai string = ""
 	fmt.Println("\n--- Promo & Pembayaran ---")
